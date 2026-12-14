@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liajer Order Hub case study · Hasan Al-Thawr</title>
+<meta name="description" content="Case study: an order and invoice hub built for Liajer, a handmade soap business in Québec. Orders, production planning, invoices and role-based access.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sen:wght@400;700;800&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --black:#000000; --navy:#181823; --card:#1d1d2a; --fg:#ffffff; --grey:#8491a0; --dim:#5b6876;
+  --accent:#5221e6; --accent-hi:#7a54ff; --line:#2a2a38;
+  --font:"Sen", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--black);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px}
+p{margin:0 0 1em}
+img,video{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:0 0 16px}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.15;margin-bottom:18px}
+.shot{border:1px solid var(--line);background:#faf7f1}
+
+header{position:sticky;top:0;z-index:20;background:var(--navy);display:flex;justify-content:space-between;align-items:stretch;height:64px}
+.logo{background:var(--black);display:flex;align-items:center;padding-inline:clamp(16px,4vw,40px);font-weight:800;font-size:1.15rem;text-decoration:none}
+.logo span{color:var(--accent-hi)}
+.back{display:flex;align-items:center;padding-inline:clamp(16px,3vw,32px);background:var(--accent);font-weight:700;text-decoration:none}
+.back:hover{background:var(--accent-hi)}
+
+.hero{background:var(--navy)}
+.hero .container{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.1;letter-spacing:-.01em}
+.lede{font-size:1.12rem;color:#d6dbe1;margin-top:22px;max-width:46ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:.95rem}
+.meta b{display:block;color:var(--grey);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-hi);border:1px solid #33334a;padding:4px 10px}
+@media(max-width:860px){.hero .container{grid-template-columns:minmax(0,1fr)}}
+
+.vid .container{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vid p{color:var(--grey)}
+.vid video{width:100%;background:#f7f3ec;border:1px solid var(--line)}
+@media(max-width:860px){.vid .container{grid-template-columns:minmax(0,1fr)}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.two p{color:#c9d0d8;max-width:60ch}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.flow li:last-child{border-bottom:1px solid var(--line)}
+.flow i{font-style:normal;font-size:1.8rem;font-weight:800;color:var(--accent-hi);line-height:1}
+.flow b{display:block}
+.flow span{color:var(--grey);font-size:.95rem}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.feats{background:var(--navy)}
+.note{font-size:.88rem;color:var(--grey)}
+.feat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.feat:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.feat:nth-child(even) .txt{order:2}
+.feat h3{font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:12px}
+.feat .k{color:var(--accent-hi);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.feat ul{margin:0;padding-left:1.1em;color:#c9d0d8}
+.feat li{margin-bottom:6px}
+@media(max-width:860px){.feat,.feat:nth-child(even){grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .txt{order:0}}
+
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.cols div{background:var(--card);padding:28px}
+.cols h3{font-size:1.25rem;margin-bottom:10px}
+.cols p{color:var(--grey);margin:0}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--navy);padding-block:28px;font-size:.92rem;color:var(--grey)}
+footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--accent-hi)}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">Hasan Al-Thawr<span>.</span></a>
+  <a href="/#work" class="back">← All projects</a>
+</header>
+
+<section class="hero band">
+  <div class="container">
+    <div>
+      <p class="eyebrow">Case study · Client project</p>
+      <h1>An order hub that runs a handmade soap business</h1>
+      <p class="lede">I designed and built a private web app for Liajer, a small handmade soap business in Québec, to track every order, plan what to produce, send invoices and control who has access.</p>
+      <div class="meta">
+        <div><b>Client</b>Liajer</div>
+        <div><b>My role</b>Consultant, designer, builder</div>
+        <div><b>Type</b>Private web app</div>
+        <div><b>Year</b>2026</div>
+      </div>
+      <div class="chips"><span>Process design</span><span>Order management</span><span>Invoicing</span><span>Access control</span></div>
+    </div>
+    <img class="shot" src="liajer-orders.png" alt="Orders screen listing orders with customer, delivery area, date, total, payment and production status" width="942" height="929">
+  </div>
+</section>
+
+<section class="band vid">
+  <div class="container">
+    <div>
+      <p class="eyebrow">Walkthrough</p>
+      <h2>See it in 30 seconds</h2>
+      <p>A quick tour of the four main screens: orders, production, invoices and user access.</p>
+    </div>
+    <video src="walkthrough.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container two">
+    <div>
+      <p class="eyebrow">The problem</p>
+      <h2>Orders lived in an inbox</h2>
+      <p>Liajer makes soap to order. Customers order through liajer.com, the owner confirms availability, then invoices each customer for an Interac e-Transfer.</p>
+      <p>Done by hand, that meant re-reading emails to see who had paid, adding up how many bars of each scent to make, and typing every invoice from scratch. And there was no safe way to let a helper pitch in without handing over the owner's login.</p>
+    </div>
+    <div>
+      <p class="eyebrow">The use case</p>
+      <h2>How an order moves now</h2>
+      <ol class="flow">
+        <li><i>1</i><div><b>Order comes in</b><span>A customer orders on liajer.com and it is logged in the hub with a number like LJ-0015.</span></div></li>
+        <li><i>2</i><div><b>Plan production</b><span>The Production screen totals the bars to make by scent for every order not yet delivered.</span></div></li>
+        <li><i>3</i><div><b>Send the invoice</b><span>One click creates the invoice with e-Transfer instructions, as a PDF or as text.</span></div></li>
+        <li><i>4</i><div><b>Mark it paid</b><span>Payment and production statuses update, so the amount still to collect is always current.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band feats">
+  <div class="container">
+    <p class="eyebrow">What I built</p>
+    <h2>Four screens, one for each job</h2>
+    <p class="note">Customer names, emails and phone numbers in these screenshots are placeholders.</p>
+
+    <article class="feat">
+      <div class="txt"><div class="k">Orders</div><h3>Every order in one place</h3>
+        <ul><li>Live totals for upcoming orders, bars to produce and money still to collect</li><li>Search by name or order number</li><li>Filter by payment status, production status and delivery area</li><li>Export the filtered list to CSV</li></ul></div>
+      <img class="shot" src="liajer-orders.png" width="942" height="929" alt="Orders screen with summary totals, search, filters and a table of orders" loading="lazy">
+    </article>
+
+    <article class="feat">
+      <div class="txt"><div class="k">Production</div><h3>Know exactly what to make</h3>
+        <ul><li>Counts bars for every order not yet delivered</li><li>Groups the total by scent, such as Afterglow or Citrus Burst</li><li>Turns a pile of orders into a single production list</li></ul></div>
+      <img class="shot" src="liajer-production.png" width="964" height="468" alt="Production screen showing total bars and the count needed for each scent" loading="lazy">
+    </article>
+
+    <article class="feat">
+      <div class="txt"><div class="k">Invoices</div><h3>Invoices in one click</h3>
+        <ul><li>Pick any order to generate its invoice</li><li>Download as a PDF or copy the text into an email</li><li>Interac e-Transfer instructions and the cancellation policy are built in</li></ul></div>
+      <img class="shot" src="liajer-invoices.png" width="891" height="840" alt="Invoices screen with a list of orders and a generated invoice preview" loading="lazy">
+    </article>
+
+    <article class="feat">
+      <div class="txt"><div class="k">Users &amp; access</div><h3>The right access for each person</h3>
+        <ul><li>Owners have full access; helpers only see orders, invoices and production</li><li>Invite by email so people set their own password</li><li>Send password resets and deactivate accounts</li></ul></div>
+      <img class="shot" src="liajer-users.png" width="981" height="551" alt="Users screen with an invite form and a list of users with roles and status" loading="lazy">
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container">
+    <p class="eyebrow">My role</p>
+    <h2>From pricing to a working system</h2>
+    <div class="cols">
+      <div><h3>Discovery</h3><p>The project grew out of pricing strategy work I did for Liajer, so I already knew how orders, production and payments worked day to day.</p></div>
+      <div><h3>Design and build</h3><p>Turned that workflow into four focused screens: orders, production, invoices and user access, each built around a task the owner does every week.</p></div>
+      <div><h3>Connected system</h3><p>The hub sits behind liajer.com, the bilingual pre-order store I also designed and launched, so the whole order journey runs on tools I set up for the client.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>Hasan Al-Thawr · Al-Thawr Consulting</span>
+    <a href="/#work">← Back to all projects</a>
+  </div>
+</footer>
+
+</body>
+</html>
